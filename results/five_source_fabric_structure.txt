@@ -1,0 +1,10 @@
+┌────────────┬──────────┬─────────────────────┬──────────┬────────┬──────────┬───────────┐
+│ Identifier │     Name │          PrimaryKey │     Type │ Fields │ Indegree │ Outdegree │
+├────────────┼──────────┼─────────────────────┼──────────┼────────┼──────────┼───────────┤
+│          1 │   Person │         location_id │ InMemory │      5 │        0 │         1 │
+│          2 │    Visit │ visit_occurrence_id │ InMemory │      3 │        0 │         1 │
+│          3 │  Climate │          station_id │ InMemory │     12 │        1 │         0 │
+│          4 │ Location │              loc_id │ InMemory │      7 │        1 │         1 │
+│          5 │   Census │           Census_id │ InMemory │     11 │        1 │         0 │
+└────────────┴──────────┴─────────────────────┴──────────┴────────┴──────────┴───────────┘
+

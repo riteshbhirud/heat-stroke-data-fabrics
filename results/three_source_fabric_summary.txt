@@ -1,0 +1,22 @@
+THREE-SOURCE FABRIC SUMMARY
+===========================
+
+Sources: 3 (all InMemory)
+  1. Person  — 1000  records
+  2. Visit   — 5000   records
+  3. Climate — 459 records
+
+Relationships:
+  Visit.visit_start_date → Climate.date  (temporal FK, edge id=1)
+
+Date overlap: 92 days where visits and climate data both exist
+
+To query Person+Visit+Climate together:
+  day = Date("2024-07-15")
+  v_rows = incident(visit_acset,   day, :visit_start_date)
+  c_rows = incident(climate_acset, day, :date)
+
+Next steps:
+  - Build a VisitClimate junction ACSet for explicit M:N mapping
+  - Filter by heat_wave flag for heat-stroke case identification
+  - Aggregate climate metrics per person across all their visits

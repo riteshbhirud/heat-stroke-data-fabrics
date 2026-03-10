@@ -1,0 +1,19 @@
+QUERY 4 — Heat-wave visit rate by income quartile
+4×7 DataFrame
+ Row │ income_quartile  hw_visits  total_visits  inc_min  inc_max  quartile_pop  hw_rate_pct
+     │ String           Int64      Int64?        Int64?   Int64?   Int64?        Float64
+─────┼───────────────────────────────────────────────────────────────────────────────────────
+   1 │ Q1 (lowest)              8            45    66619    80628       1241017      17.7778
+   2 │ Q2                      21            96    84025    88524       1798272      21.875
+   3 │ Q3                       7            40    90447    94378       1056082      17.5
+   4 │ Q4 (highest)            30           159   105387   135590       2888834      18.8679
+
+QUERY 5 — Heat-wave visits by race × income quartile
+4×3 DataFrame
+ Row │ income_quartile  race_label              hw_visits
+     │ String           String                  Int64
+─────┼────────────────────────────────────────────────────
+   1 │ Q2               White                           2
+   2 │ Q2               Asian                           1
+   3 │ Q4 (highest)     White                           1
+   4 │ Q4 (highest)     Black/African American          1

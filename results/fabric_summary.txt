@@ -1,0 +1,30 @@
+CURRENT FABRIC SUMMARY
+=====================
+
+Sources: 2 (both InMemory)
+- Person: person_id, gender_concept_id, race_concept_id, location_id
+- Visit: visit_occurrence_id, person_id, visit_start_date
+
+Records:
+- People: 1000
+- Visits: 5000
+
+Sample Person data:
+3×4 DataFrame
+ Row │ person_id  gender_concept_id  race_concept_id  location_id
+     │ Int64      Int64              Int64            Int64
+─────┼────────────────────────────────────────────────────────────
+   1 │         1               8532             8527       366839
+   2 │         2               8507             8515       844943
+   3 │         3               8532             8527       529379
+
+Sample Visit data:
+3×3 DataFrame
+ Row │ visit_occurrence_id  person_id  visit_start_date
+     │ Int64                Int64      Date
+─────┼──────────────────────────────────────────────────
+   1 │              614548      18193  2024-07-04
+   2 │              614549      18193  2024-08-01
+   3 │              614550      18193  2024-08-29
+
+Next step: Add Climate as third InMemory source with temporal join to Visit.visit_start_date
